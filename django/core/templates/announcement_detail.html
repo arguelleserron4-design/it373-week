@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ announcement.title }}{% endblock %}
+{% block content %}
+<h1>{{ announcement.title }}</h1>
+<div>
+    <span id="short">{{ announcement.content|truncatechars:100 }}</span>
+    <span id="full" style="display:none;">{{ announcement.content }}</span>
+    <button id="toggleBtn" onclick="toggleContent()">Read more</button>
+</div>
+<script>
+function toggleContent() {
+    var short = document.getElementById('short');
+    var full = document.getElementById('full');
+    var btn = document.getElementById('toggleBtn');
+    if (short.style.display !== 'none') {
+        short.style.display = 'none';
+        full.style.display = 'inline';
+        btn.textContent = 'Show less';
+    } else {
+        short.style.display = 'inline';
+        full.style.display = 'none';
+        btn.textContent = 'Read more';
+    }
+}
+</script>
+{% endblock %}
